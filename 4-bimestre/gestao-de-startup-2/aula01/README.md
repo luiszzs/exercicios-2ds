@@ -235,4 +235,6 @@ Deixe a página aberta no seu computador. Visite os colegas ao lado e dê nota n
 **3. Responda**
 
 - Quantas respostas e qual o NPS?
+> 5 respostas e NPS de 20
 - Complete: *"Se este NPS cair, eu vou ______."*
+> Rever o que não agradou os usuarios
