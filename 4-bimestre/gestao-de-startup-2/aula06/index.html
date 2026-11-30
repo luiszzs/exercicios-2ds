@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Pedido de ajuda</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #242b3a;
+      background: #f5f7fb;
+      font-synthesis: none;
+      --accent: #4c46c8;
+      --accent-dark: #3b36a7;
+      --muted: #687187;
+      --line: #e4e7ef;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 10% 0, #e8eaff 0, transparent 38%),
+        #f5f7fb;
+    }
+
+    main { width: min(100%, 760px); margin: 0 auto; }
+    .page-header { margin-bottom: 26px; }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      letter-spacing: -0.055em;
+      line-height: 1.1;
+    }
+
+    .intro {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card {
+      padding: 28px;
+      border: 1px solid #e8eaf1;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 18px 50px #20283a0b;
+    }
+
+    .fields { display: grid; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+
+    label { color: #343d51; font-size: 0.9rem; font-weight: 650; }
+
+    textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: 12px 13px;
+      border: 1px solid #dfe3ed;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: #242b3a;
+      font: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px #4c46c81c;
+    }
+
+    textarea::placeholder { color: #9299a8; }
+    .hint { margin: 0; color: var(--muted); font-size: 0.78rem; }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: background 140ms ease, transform 140ms ease;
+    }
+
+    button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid #aaa6f4; outline-offset: 3px; }
+    button.secondary { border: 1px solid #dcdff0; background: #fff; color: var(--accent-dark); }
+    button.secondary:hover { border-color: #b7b3ec; background: #f7f6ff; }
+
+    .result {
+      margin-top: 24px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fbfbfe;
+    }
+
+    .result[hidden] { display: none; }
+    .result-heading { margin: 0 0 14px; font-size: 1.05rem; }
+
+    #formatted-message {
+      margin: 0;
+      padding: 16px;
+      border: 1px solid #e8e9f1;
+      border-radius: 10px;
+      background: #fff;
+      color: #343d51;
+      font: 0.9rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    #copy-status {
+      min-height: 1.4em;
+      margin: 0;
+      color: #26734a;
+      font-size: 0.85rem;
+    }
+
+    #copy-status[role="alert"] { color: #a4362d; }
+
+    @media (max-width: 520px) {
+      body { padding: 26px 14px; }
+      .card { padding: 20px; border-radius: 16px; }
+      .result { padding: 18px; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .actions button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <p class="eyebrow">Vamos resolver juntos</p>
+      <h1>Pedido de ajuda</h1>
+      <p class="intro">Conte o que você precisa e o que já tentou. Um pedido claro facilita encontrar a melhor solução.</p>
+    </header>
+
+    <section class="card" aria-label="Formulário de pedido de ajuda">
+      <form id="help-form" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="goal">O que quero fazer</label>
+            <textarea id="goal" name="goal" placeholder="Descreva o resultado que você quer alcançar." required></textarea>
+          </div>
+          <div class="field">
+            <label for="problem">O que está acontecendo</label>
+            <textarea id="problem" name="problem" placeholder="Explique o problema ou comportamento atual." required></textarea>
+          </div>
+          <div class="field">
+            <label for="where">Onde</label>
+            <textarea id="where" name="where" placeholder="Informe a tela, arquivo, ferramenta ou etapa envolvida." required></textarea>
+          </div>
+          <div class="field">
+            <label for="tried">O que já tentei</label>
+            <textarea id="tried" name="tried" minlength="20" placeholder="Conte pelo menos 20 caracteres sobre o que você já tentou." aria-describedby="tried-hint" required></textarea>
+            <p class="hint" id="tried-hint">Mínimo de 20 caracteres.</p>
+          </div>
+          <div class="field">
+            <label for="need">O que preciso de você</label>
+            <textarea id="need" name="need" placeholder="Diga como posso ajudar: explicar, revisar, corrigir, sugerir..." required></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">Gerar pedido</button>
+        </div>
+      </form>
+
+      <section class="result" id="result" aria-labelledby="result-title" hidden>
+        <h2 class="result-heading" id="result-title">Seu pedido formatado</h2>
+        <pre id="formatted-message"></pre>
+        <div class="actions">
+          <button class="secondary" id="copy-button" type="button">Copiar mensagem</button>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector("#help-form");
+    const result = document.querySelector("#result");
+    const message = document.querySelector("#formatted-message");
+    const copyButton = document.querySelector("#copy-button");
+    const copyStatus = document.querySelector("#copy-status");
+    const triedField = document.querySelector("#tried");
+    const fields = ["goal", "problem", "where", "tried", "need"].map(
+      (name) => form.elements.namedItem(name)
+    );
+
+    function validateFields() {
+      fields.forEach((field) => {
+        field.setCustomValidity(field.value.trim() ? "" : "Preencha este campo.");
+      });
+
+      if (triedField.value.trim().length < 20) {
+        triedField.setCustomValidity("Conte pelo menos 20 caracteres sobre o que você já tentou.");
+      }
+
+      return form.reportValidity();
+    }
+
+    fields.forEach((field) => {
+      field.addEventListener("input", () => {
+        field.setCustomValidity("");
+        if (field === triedField && field.value.trim().length < 20) {
+          field.setCustomValidity("Conte pelo menos 20 caracteres sobre o que você já tentou.");
+        }
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!validateFields()) return;
+
+      const values = fields.map((field) => field.value.trim());
+      const headings = [
+        "O que quero fazer",
+        "O que está acontecendo",
+        "Onde",
+        "O que já tentei",
+        "O que preciso de você"
+      ];
+
+      message.textContent = headings
+        .map((heading, index) => `${heading}:\n${values[index]}`)
+        .join("\n\n");
+      result.hidden = false;
+      copyStatus.textContent = "";
+      copyStatus.setAttribute("role", "status");
+      copyButton.focus();
+    });
+
+    async function copyMessage() {
+      const text = message.textContent;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const temporaryField = document.createElement("textarea");
+          temporaryField.value = text;
+          temporaryField.setAttribute("readonly", "");
+          temporaryField.style.position = "fixed";
+          temporaryField.style.opacity = "0";
+          document.body.append(temporaryField);
+          temporaryField.select();
+          const copied = document.execCommand("copy");
+          temporaryField.remove();
+          if (!copied) throw new Error("O navegador não conseguiu copiar a mensagem.");
+        }
+        copyStatus.textContent = "Mensagem copiada.";
+        copyStatus.setAttribute("role", "status");
+      } catch (error) {
+        console.error("Não foi possível copiar o pedido.", error);
+        copyStatus.textContent = "Não foi possível copiar. Selecione e copie o texto manualmente.";
+        copyStatus.setAttribute("role", "alert");
+      }
+    }
+
+    copyButton.addEventListener("click", copyMessage);
+  </script>
+</body>
+</html>
