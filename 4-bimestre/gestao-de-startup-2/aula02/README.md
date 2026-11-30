@@ -212,4 +212,6 @@ Troque de computador com os colegas ao lado. Cada um segue o funil do outro **s�
 **3. Decida**
 
 - **Decisão:** o que você mudaria no app.
+> Tela mais agradavel e funcionamento diferente.
 - **Motivo:** a maior queda, com o número (ex.: *"só 2 de 6 pessoas clicaram em Experimentar"*).
+> Percebi um queda nas avaliações entre 3 pessoas, todas disseram que voltariam, mas que não pagariam por isso.
