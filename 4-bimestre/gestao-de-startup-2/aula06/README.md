@@ -263,4 +263,6 @@ Confira: tente enviar só `"gente, não tá funcionando aqui, me ajuda"`. O sist
 **3. Responda**
 
 - O colega precisou perguntar algo? Se sim, o que faltava no pedido?
+> Não, pois o pedido estava claro e explicava o problema
 - Qual foi o feedback recebido e **uma coisa** que você vai mudar no próximo pedido?
+> O pedido estava claro, mandar print mostrando onde e o que é o erro
