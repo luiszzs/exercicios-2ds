@@ -284,4 +284,6 @@ Confira: com os dois itens do exemplo da aula, o RICE precisa dar **300** e **3,
 **3. Responda**
 
 - Quais os 3 primeiros itens e o RICE de cada um?
+> Melhorar o visual (7,5), melhorar o funcionamento (5) e adicionar notícias (3).
 - A ordem do RICE mudou alguma coisa que você tinha planejado?
+> Não, pois já pretendia melhorar o visual e o funcionamento do site. O RICE apenas ajudou a definir a ordem das melhorias.
